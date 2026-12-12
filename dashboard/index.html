@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep-7 Token Radar — pre-token protocols ranked by risk-adjusted implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="scope" aria-hidden="true"><div class="sweep"></div><div class="blip b1"></div><div class="blip b2"></div><div class="blip b3"></div></div>
+  <div class="mast-text">
+    <p class="kicker">TOKEN LAUNCH RADAR · SWEEP-7</p>
+    <h1>Who launches next,<br>and what is it worth?</h1>
+    <p class="lede" id="lede">Pricing every protocol that records no token, from the ones that already trade.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="model-strip" id="model-strip" aria-label="How the value model works"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="name, category, chain..." autocomplete="off">
+  </label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Verdict
+    <select id="verdict">
+      <option value="">All verdicts</option>
+      <option value="FARM">FARM</option>
+      <option value="WATCH">WATCH</option>
+      <option value="PASS">PASS</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="odds">Launch odds</option>
+      <option value="growth">7d growth</option>
+      <option value="perhour">Expected / farm hour</option>
+    </select>
+  </label>
+  <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board-wrap" aria-label="Ranked board">
+    <table class="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">7d</th>
+        <th class="num">Age</th><th class="num">Launch odds</th><th class="num">Implied value*</th><th>Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot">* Risk-adjusted: gross curve value x empirical launch odds. Implied value is this entry's claim,
+    not a prediction that a token will launch. Click any row for the full breakdown and farm plan.</p>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="lower">
+  <div class="panel" id="odds-panel"></div>
+  <div class="panel" id="live-panel"></div>
+  <div class="panel" id="sandbox-panel"></div>
+</section>
+
+<footer class="colophon" id="colophon"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
